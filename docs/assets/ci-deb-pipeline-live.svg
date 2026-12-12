@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 280" width="100%" role="img" aria-label="Automated Linux .deb Build and GitHub Actions CI/CD Pipeline">
+  <defs>
+    <linearGradient id="ciBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06080e"/>
+      <stop offset="100%" stop-color="#0c1220"/>
+    </linearGradient>
+    <linearGradient id="ciLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#646CFF"/>
+      <stop offset="35%" stop-color="#00F0FF"/>
+      <stop offset="70%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <filter id="ciGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1100" height="280" rx="16" fill="url(#ciBg)" stroke="#ffffff" stroke-opacity="0.1"/>
+
+  <text x="36" y="38" fill="#FFFFFF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">Automated CI/CD &amp; Linux Debian (.deb) Build Pipeline</text>
+  <text x="36" y="58" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="11">.github/workflows/build-deb.yml • npm run build:linux → release/cine-media-player_0.0.0_amd64.deb</text>
+
+  <!-- Main horizontal pipeline track -->
+  <line x1="120" y1="158" x2="980" y2="158" stroke="url(#ciLine)" stroke-width="3" stroke-opacity="0.35"/>
+  <circle cx="120" cy="158" r="5" fill="#00F0FF" filter="url(#ciGlow)">
+    <animate attributeName="cx" values="120;980" dur="4.5s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Step 1: TypeScript & Vite -->
+  <rect x="36" y="96" width="184" height="126" rx="12" fill="#101625" stroke="#646CFF" stroke-opacity="0.55"/>
+  <text x="128" y="122" text-anchor="middle" fill="#A5B4FC" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STAGE 1</text>
+  <text x="128" y="144" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Vite + TypeScript</text>
+  <text x="128" y="165" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="9.5">tsc --noEmit</text>
+  <text x="128" y="182" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="9.5">vite build → dist/</text>
+  <rect x="74" y="194" width="108" height="18" rx="4" fill="#10B981" fill-opacity="0.16"/>
+  <text x="128" y="206" text-anchor="middle" fill="#10B981" font-family="ui-monospace, monospace" font-size="9" font-weight="700">✓ REACT 19</text>
+
+  <!-- Step 2: esbuild Main/Preload -->
+  <rect x="248" y="96" width="184" height="126" rx="12" fill="#101625" stroke="#F59E0B" stroke-opacity="0.5"/>
+  <text x="340" y="122" text-anchor="middle" fill="#FCD34D" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STAGE 2</text>
+  <text x="340" y="144" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">esbuild Electron</text>
+  <text x="340" y="165" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="9.5">main.ts → main.cjs</text>
+  <text x="340" y="182" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="9.5">preload.ts → preload.cjs</text>
+  <rect x="284" y="194" width="112" height="18" rx="4" fill="#F59E0B" fill-opacity="0.16"/>
+  <text x="340" y="206" text-anchor="middle" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="9" font-weight="700">⚡ ~15ms CJS</text>
+
+  <!-- Step 3: electron-builder -->
+  <rect x="460" y="96" width="184" height="126" rx="12" fill="#101625" stroke="#00F0FF" stroke-opacity="0.55"/>
+  <text x="552" y="122" text-anchor="middle" fill="#00F0FF" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STAGE 3</text>
+  <text x="552" y="144" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">electron-builder</text>
+  <text x="552" y="165" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="9.5">build/icons/*.png</text>
+  <text x="552" y="182" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="9.5">.desktop + AppArmor</text>
+  <rect x="492" y="194" width="120" height="18" rx="4" fill="#00F0FF" fill-opacity="0.16"/>
+  <text x="552" y="206" text-anchor="middle" fill="#00F0FF" font-family="ui-monospace, monospace" font-size="9" font-weight="700">app.asar + fpm</text>
+
+  <!-- Step 4: Verify .deb -->
+  <rect x="672" y="96" width="184" height="126" rx="12" fill="#101625" stroke="#10B981" stroke-opacity="0.55"/>
+  <text x="764" y="122" text-anchor="middle" fill="#34D399" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STAGE 4</text>
+  <text x="764" y="144" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">dpkg-deb Verify</text>
+  <text x="764" y="165" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="9.5">amd64 .deb (131 MB)</text>
+  <text x="764" y="182" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="9.5">Icons + Desktop Entry</text>
+  <rect x="704" y="194" width="120" height="18" rx="4" fill="#10B981" fill-opacity="0.16"/>
+  <text x="764" y="206" text-anchor="middle" fill="#10B981" font-family="ui-monospace, monospace" font-size="9" font-weight="700">✓ VERIFIED</text>
+
+  <!-- Step 5: Release & Apt Install -->
+  <rect x="884" y="96" width="180" height="126" rx="12" fill="#101625" stroke="#3B82F6" stroke-opacity="0.55"/>
+  <text x="974" y="122" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="10" font-weight="700">DELIVERY</text>
+  <text x="974" y="144" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Artifact &amp; Release</text>
+  <text x="974" y="165" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="9.5">GitHub Actions Artifact</text>
+  <text x="974" y="182" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="9.5">v* Tag → GH Release</text>
+  <rect x="912" y="194" width="124" height="18" rx="4" fill="#3B82F6" fill-opacity="0.2"/>
+  <text x="974" y="206" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="9" font-weight="700">sudo apt install</text>
+
+  <!-- Footer Status -->
+  <circle cx="44" cy="252" r="4" fill="#10B981">
+    <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/>
+  </circle>
+  <text x="56" y="256" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="10.5">Triggers: push (main/master, v* tags) • pull_request • workflow_dispatch</text>
+</svg>

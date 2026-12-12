@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 320" width="100%" role="img" aria-label="Cine Media Player Live Web Audio DSP and 200% Gain Signal Chain">
+  <defs>
+    <linearGradient id="dspBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06080e"/>
+      <stop offset="100%" stop-color="#0c121f"/>
+    </linearGradient>
+    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#00F0FF"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="boostGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="60%" stop-color="#00F0FF"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <filter id="dspGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1100" height="320" rx="16" fill="url(#dspBg)" stroke="#ffffff" stroke-opacity="0.1"/>
+
+  <text x="36" y="38" fill="#FFFFFF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">Live Web Audio DSP Signal Chain &amp; 200% Pre-Amp Gain</text>
+  <text x="36" y="58" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="11">HTML5 &lt;video&gt; → MediaElementAudioSourceNode → 10-Band EQ → GainNode (0%–200%) → Speakers</text>
+
+  <!-- Connecting Signal Line -->
+  <line x1="185" y1="175" x2="980" y2="175" stroke="url(#waveGrad)" stroke-width="2.5" stroke-opacity="0.45"/>
+
+  <!-- Animated Signal Pulses flowing Left -> Right -->
+  <circle cx="190" cy="175" r="5" fill="#00F0FF" filter="url(#dspGlow)">
+    <animate attributeName="cx" values="190;970" dur="3.2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="190" cy="175" r="4" fill="#10B981" filter="url(#dspGlow)">
+    <animate attributeName="cx" values="190;970" dur="3.2s" begin="1.6s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Node 1: Video Source -->
+  <rect x="36" y="102" width="160" height="146" rx="12" fill="#101625" stroke="#38BDF8" stroke-opacity="0.4"/>
+  <text x="116" y="130" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">&lt;video&gt; Source</text>
+  <text x="116" y="148" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="9.5">media:// Stream</text>
+  <!-- Animated mini waveform -->
+  <path d="M56 190 Q70 165 84 190 T112 190 T140 190 T168 190" fill="none" stroke="#38BDF8" stroke-width="2">
+    <animate attributeName="d"
+      values="M56 190 Q70 165 84 190 T112 190 T140 190 T168 190;
+              M56 190 Q70 215 84 190 T112 190 T140 190 T168 190;
+              M56 190 Q70 165 84 190 T112 190 T140 190 T168 190"
+      dur="1.4s" repeatCount="indefinite"/>
+  </path>
+  <text x="116" y="230" text-anchor="middle" fill="#6B7280" font-family="ui-monospace, monospace" font-size="9">Pitch-Preserved Rate</text>
+
+  <!-- Node 2: MediaElementSource -->
+  <rect x="230" y="116" width="166" height="118" rx="12" fill="#101625" stroke="#00F0FF" stroke-opacity="0.4"/>
+  <text x="313" y="146" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">AudioContext</text>
+  <text x="313" y="164" text-anchor="middle" fill="#00F0FF" font-family="ui-monospace, monospace" font-size="9.5">MediaElementSource</text>
+  <rect x="252" y="180" width="122" height="24" rx="6" fill="#0b101b" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="313" y="196" text-anchor="middle" fill="#D1D5DB" font-family="ui-monospace, monospace" font-size="9.5">48kHz Float32 PCM</text>
+
+  <!-- Node 3: 10-Band Equalizer -->
+  <rect x="430" y="88" width="286" height="174" rx="12" fill="#101625" stroke="#00F0FF" stroke-opacity="0.5"/>
+  <text x="573" y="112" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">10-Band BiquadFilter Cascade</text>
+  <text x="573" y="128" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="9.5">60Hz • 170Hz • 310Hz • 600Hz • 1kHz • 3kHz • 6kHz • 12kHz • 14kHz • 16kHz</text>
+
+  <!-- Animated 10 EQ sliders -->
+  <g transform="translate(454, 144)">
+    <rect x="0"   y="18" width="14" height="64" rx="4" fill="#00F0FF"><animate attributeName="height" values="64;82;44;64" dur="1.8s" repeatCount="indefinite"/><animate attributeName="y" values="18;0;38;18" dur="1.8s" repeatCount="indefinite"/></rect>
+    <rect x="24"  y="24" width="14" height="58" rx="4" fill="#00F0FF"><animate attributeName="height" values="58;76;36;58" dur="2.1s" repeatCount="indefinite"/><animate attributeName="y" values="24;6;46;24" dur="2.1s" repeatCount="indefinite"/></rect>
+    <rect x="48"  y="32" width="14" height="50" rx="4" fill="#22D3EE"><animate attributeName="height" values="50;68;30;50" dur="1.5s" repeatCount="indefinite"/><animate attributeName="y" values="32;14;52;32" dur="1.5s" repeatCount="indefinite"/></rect>
+    <rect x="72"  y="40" width="14" height="42" rx="4" fill="#22D3EE"><animate attributeName="height" values="42;60;28;42" dur="2.3s" repeatCount="indefinite"/><animate attributeName="y" values="40;22;54;40" dur="2.3s" repeatCount="indefinite"/></rect>
+    <rect x="96"  y="30" width="14" height="52" rx="4" fill="#38BDF8"><animate attributeName="height" values="52;74;34;52" dur="1.7s" repeatCount="indefinite"/><animate attributeName="y" values="30;8;48;30" dur="1.7s" repeatCount="indefinite"/></rect>
+    <rect x="120" y="22" width="14" height="60" rx="4" fill="#38BDF8"><animate attributeName="height" values="60;78;38;60" dur="2.0s" repeatCount="indefinite"/><animate attributeName="y" values="22;4;44;22" dur="2.0s" repeatCount="indefinite"/></rect>
+    <rect x="144" y="28" width="14" height="54" rx="4" fill="#3B82F6"><animate attributeName="height" values="54;70;32;54" dur="1.6s" repeatCount="indefinite"/><animate attributeName="y" values="28;12;50;28" dur="1.6s" repeatCount="indefinite"/></rect>
+    <rect x="168" y="18" width="14" height="64" rx="4" fill="#3B82F6"><animate attributeName="height" values="64;80;40;64" dur="2.2s" repeatCount="indefinite"/><animate attributeName="y" values="18;2;42;18" dur="2.2s" repeatCount="indefinite"/></rect>
+    <rect x="192" y="14" width="14" height="68" rx="4" fill="#6366F1"><animate attributeName="height" values="68;48;80;68" dur="1.9s" repeatCount="indefinite"/><animate attributeName="y" values="14;34;2;14" dur="1.9s" repeatCount="indefinite"/></rect>
+    <rect x="216" y="20" width="14" height="62" rx="4" fill="#6366F1"><animate attributeName="height" values="62;76;38;62" dur="1.4s" repeatCount="indefinite"/><animate attributeName="y" values="20;6;44;20" dur="1.4s" repeatCount="indefinite"/></rect>
+  </g>
+  <text x="573" y="248" text-anchor="middle" fill="#6B7280" font-family="ui-monospace, monospace" font-size="9">Presets: Flat • Cinema • Bass Boost • Vocal • Night • Rock</text>
+
+  <!-- Node 4: 200% GainNode -->
+  <rect x="750" y="102" width="160" height="146" rx="12" fill="#101625" stroke="#F59E0B" stroke-opacity="0.5"/>
+  <text x="830" y="128" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">Pre-Amp GainNode</text>
+  <text x="830" y="146" text-anchor="middle" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">UP TO 200% (+6dB)</text>
+
+  <!-- Animated Gain Meter -->
+  <rect x="780" y="164" width="100" height="16" rx="5" fill="#090d16" stroke="#ffffff" stroke-opacity="0.1"/>
+  <rect x="782" y="166" width="84" height="12" rx="4" fill="url(#waveGrad)">
+    <animate attributeName="width" values="48;96;66;96;48" dur="3s" repeatCount="indefinite"/>
+  </rect>
+  <text x="830" y="202" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="9.5">gain.value = 0.0 – 2.0</text>
+  <text x="830" y="226" text-anchor="middle" fill="#10B981" font-family="ui-monospace, monospace" font-size="9">Soft-Clip Protection</text>
+
+  <!-- Node 5: Destination Output -->
+  <rect x="944" y="116" width="120" height="118" rx="12" fill="#101625" stroke="#10B981" stroke-opacity="0.5"/>
+  <text x="1004" y="148" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">Output</text>
+  <text x="1004" y="166" text-anchor="middle" fill="#10B981" font-family="ui-monospace, monospace" font-size="9.5">AudioDestination</text>
+  <circle cx="1004" cy="196" r="14" fill="none" stroke="#10B981" stroke-width="1.5">
+    <animate attributeName="r" values="10;18;10" dur="1.5s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-opacity" values="0.9;0.1;0.9" dur="1.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="1004" cy="196" r="6" fill="#10B981"/>
+</svg>

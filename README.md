@@ -1,390 +1,278 @@
-# 🎬 Cine Media Player (Desktop & Web)
-
 <div align="center">
 
-```
-  ██████╗██╗███╗   ██╗███████╗    ███╗   ███╗███████╗██████╗ ██╗ █████╗ 
- ██╔════╝██║████╗  ██║██╔════╝    ████╗ ████║██╔════╝██╔══██╗██║██╔══██╗
- ██║     ██║██╔██╗ ██║█████╗      ██╔████╔██║█████╗  ██║  ██║██║███████║
- ██║     ██║██║╚██╗██║██╔══╝      ██║╚██╔╝██║██╔══╝  ██║  ██║██║██╔══██║
- ╚██████╗██║██║ ╚████║███████╗    ██║ ╚═╝ ██║███████╗██████╔╝██║██║  ██║
-  ╚═════╝╚═╝╚═╝  ╚═══╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚═════╝ ╚═╝╚═╝  ╚═╝
-```
+<img src="./build/icons/128x128.png" alt="Cine Media Player Icon" width="96" height="96" />
 
-### ⚡ *Next-Gen Cinematic Media Player Engine for Web & Desktop* ⚡
+# Cine Media Player
 
-<p align="center">
-  <img src="https://img.shields.io/badge/CINE-MEDIA%20PLAYER%20v2.4-00F0FF?style=for-the-badge&logo=film&logoColor=black" alt="Cine Banner"/>
-</p>
+### *Next-Gen Cinematic Media Player Engine for Linux Desktop & Web*
 
 [![React 19](https://img.shields.io/badge/React-19.0-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Electron](https://img.shields.io/badge/Electron-43.4-47848F?style=for-the-badge&logo=electron&logoColor=white)](https://www.electronjs.org/)
 [![Vite](https://img.shields.io/badge/Vite-6.2-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4.1-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Web Audio API](https://img.shields.io/badge/Web_Audio-10--Band_DSP-FFA000?style=for-the-badge&logo=soundcharts&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)
-[![Privacy](https://img.shields.io/badge/Privacy-100%25%20Offline-00E676?style=for-the-badge&logo=shield&logoColor=white)](https://github.com/)
+[![Build .deb](https://img.shields.io/badge/Package-.deb%20(amd64)-A81D33?style=for-the-badge&logo=debian&logoColor=white)](./.github/workflows/build-deb.yml)
+[![Privacy](https://img.shields.io/badge/Privacy-100%25%20Offline-00E676?style=for-the-badge&logo=shield&logoColor=white)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-FAD02C?style=for-the-badge&logo=open-source-initiative&logoColor=black)](./LICENSE)
 
 <p align="center">
-  <strong>A modern, high-performance, cinematic desktop & web media player inspired by VLC and MPV, crafted with React 19, TypeScript, Electron, and Tailwind CSS.</strong>
+  <strong>A modern, high-performance desktop & web media player inspired by VLC and MPV — featuring zero-copy <code>media://</code> byte-range streaming, a Web Audio 200% pre-amp gain booster, 10-band equalizer, universal subtitle parser, MKV diagnostics, and automated Debian <code>.deb</code> builds.</strong>
 </p>
 
-[✨ Core Capabilities](#-core-capabilities) •
-[🚀 Quick Start](#-quick-start--installation) •
-[📦 Build & Packaging](#-building-desktop-binaries) •
-[🧠 Architecture & Signal Chain](#-architecture--dsp-signal-chain) •
-[🔌 IPC API Reference](#-electron-ipc-api-reference) •
-[⌨️ Complete Hotkeys](#-keyboard-shortcuts--hotkeys) •
-[🛠️ Troubleshooting & FAQ](#-troubleshooting--faq) •
-[📄 License](#-license)
+[Live Preview](#-live-player-showcase) •
+[Core Capabilities](#-core-capabilities) •
+[Live Architecture](#-architecture--live-data-flow) •
+[Audio DSP](#-web-audio-dsp--200-gain-pipeline) •
+[Linux .deb & CI/CD](#-building--installing-deb-packages) •
+[IPC API](#-electron-ipc-api-reference) •
+[Hotkeys](#-keyboard-shortcuts--hotkeys)
 
 </div>
 
 ---
 
-## 🏷️ Badges & Project Stickers
+## 🎬 Live Player Showcase
 
-```
-┌──────────────────────────────────────────────────────────────────────────────────────────┐
-│  🎬 Cine Media Player Pro       │  ⚡ 4K / 8K Hardware Accelerated Video Decoding         │
-│  🎧 10-Band EQ + 200% Gain      │  📌 Frameless Acrylic Always-on-Top Floating Window    │
-│  💬 Universal Subtitle Engine   │  📁 Zero-Copy `media://` Byte-Range Streaming          │
-│  🔋 Display Sleep Inhibit API   │  🛡️ 100% Offline, Zero Cloud Telemetry, Pure Local     │
-└──────────────────────────────────────────────────────────────────────────────────────────┘
-```
+> Interactive animated preview of the Cine Media Player desktop workspace — frameless acrylic titlebar, `media://` HTTP 206 streaming indicator, live timeline with bookmark pins, subtitle overlay, and real-time 10-band audio equalizer.
+
+<p align="center">
+  <img src="./docs/assets/hero-live-player.svg" alt="Cine Media Player Live Showcase" width="100%" />
+</p>
 
 ---
 
 ## ✨ Core Capabilities
 
-### 🎞️ 1. Ultra-Low Latency Media Engine
-- **Custom `media://` Chunk Protocol**: Custom native Electron protocol with HTTP `206 Partial Content` streaming, enabling instant multi-gigabyte video scrubbing without loading entire files into RAM.
-- **Universal Format Support**: Plays **MKV, MP4, WebM, MOV, AVI, M4V, TS, OGG, and MP3** files with hardware-accelerated video rendering.
-- **Frame-by-Frame Precision**: Surgical stepping controls (`.` for forward frame, `,` for previous frame) with sub-second accuracy.
-- **Pitch-Corrected Time Stretch**: Variable playback speed from `0.25x` to `3.0x` with Web Audio pitch preservation.
-- **Dynamic Aspect Ratio Transformer**: Seamlessly toggle between **Native Source, 16:9 Cinema, 4:3 Vintage, 21:9 Ultra-Wide, and Fill/Stretch**.
+### 🎞️ 1. Zero-Copy Media Engine & MKV Tooling
+- **Custom `media://` Streaming Protocol**: Registers a privileged Electron protocol using `net.fetch()` with HTTP `206 Partial Content` byte-range forwarding (`src/main/fileSystem/mediaProtocol.ts`), allowing instant scrubbing across multi-gigabyte 4K files without loading them into RAM.
+- **Broad Container & Codec Support**: Plays `mp4`, `mkv`, `webm`, `mov`, `avi`, `m4v`, `mpeg`, `mpg`, `ogv`, `ts`, `wmv`, `flv`, and `3gp` files.
+- **MKV Inspector & Remux Diagnostics**: Built-in `mkvInspector.ts`, `mkvSubtitleParser.ts`, and `mkvRemuxer.ts` diagnose unsupported audio codecs or extract embedded Matroska subtitle tracks on the fly.
+- **Precision Playback Controls**: Hardware-accelerated `fastSeek()`, dynamic playback speed (`0.25x` – `3.0x`), frame stepping, Picture-in-Picture (PiP), instant canvas video snapshots (`screenshot.ts`), and aspect-ratio modes (`contain`, `16:9`, `4:3`, `21:9`, `fill`).
 
-### 🎧 2. Studio-Grade 10-Band Equalizer & Gain Booster
-- **Web Audio API DSP Pipeline**: Intercepts video audio through real-time `BiquadFilterNode` cascades.
-- **Frequencies**: `32Hz`, `64Hz`, `125Hz`, `250Hz`, `500Hz`, `1kHz`, `2kHz`, `4kHz`, `8kHz`, `16kHz`.
-- **Pre-Amplifier Volume Boost**: Boost quiet audio tracks up to **200% (+6dB)** with soft clipping prevention.
-- **Built-in Presets**:
-  - 🎸 **Rock**: Boosted lows (64Hz) and sharp presence (4kHz–8kHz)
-  - 🎷 **Pop**: Punchy upper bass and crisp vocal clarity
-  - 🎻 **Classical**: Extended dynamic range with warm mid-lows
-  - 🔊 **Bass Boost**: Aggressive sub-bass shelf below 125Hz
-  - 🗣️ **Vocal Clarity**: Attenuated mud frequencies (250Hz) and boosted speech bands (1kHz–4kHz)
-  - 🌙 **Night Mode**: Compressed dynamic range for late-night viewing
+### 🎧 2. Web Audio DSP & 200% Pre-Amp Gain
+- **200% Volume Boost (`+6dB`)**: Intercepts `<video>` audio via `MediaElementAudioSourceNode` and routes it through a Web Audio `GainNode` (`0.0` to `2.0`).
+- **10-Band Equalizer Modal**: Real-time frequency shaping across `60Hz`, `170Hz`, `310Hz`, `600Hz`, `1kHz`, `3kHz`, `6kHz`, `12kHz`, `14kHz`, and `16kHz`.
+- **Built-in Presets**: `Flat`, `Cinema`, `Bass Boost`, `Vocal Enhancer`, `Night Mode (Quiet)`, and `Rock`.
 
 ### 💬 3. Universal Subtitle Engine & Live Sync
-- **Format Support**: External and embedded `.srt`, `.vtt`, `.ass`, `.ssa`, and `.sub` parsing.
-- **Real-Time Timing Offset**: Calibrate desynchronized subtitle files with micro-step shortcut hotkeys (`[` for -50ms, `]` for +50ms).
-- **Typography & Styling**: Customize subtitle font size, color palette, background backdrop opacity, edge outline thickness, and screen positioning (bottom, center, top).
+- **Formats Supported**: Parses `.srt`, `.vtt`, `.ass`, `.ssa`, `.sub`, and `.sbv` external subtitle tracks as well as embedded MKV tracks.
+- **Custom Styling & Timing**: Adjust subtitle font family, size, text color, backdrop opacity, screen position (`bottom` / `center` / `top`), and millisecond sync offset.
 
-### 📁 4. Native OS Desktop Integration
-- **Frameless Acrylic Titlebar**: Custom drag-region titlebar with minimize, maximize/restore, and close buttons.
-- **Power Save Blocker**: Interacts with the OS kernel via Electron `powerSaveBlocker` to inhibit screen sleep and screensaver timeouts during video playback.
-- **Always-on-Top Floating Mode**: Keeps Cine Player pinned above IDEs, spreadsheets, or browser windows.
-- **Media Library Folders**: Save whole movie and series folders on your filesystem with recursive scanner support.
-- **Smart Watch History & Resume Point**: Records exact video playback timestamps locally; prompts to resume upon reopening.
-- **Timestamp Bookmarking**: Tag key scenes with colorful pins and jump across them on the interactive timeline.
+### 🖥️ 4. Native Desktop & Linux Integration
+- **Frameless Acrylic Titlebar**: Custom window drag region with Always-on-Top (`setAlwaysOnTop`) pin, minimize, maximize/restore, and close controls.
+- **Display Sleep Prevention**: Uses Electron's `powerSaveBlocker` (`powerService.ts`) to keep the display awake during active playback and automatically release when paused or closed.
+- **Single-Instance & CLI File Opening**: Double-clicking a media file or passing a file path on launch routes straight into the active player window (`app.requestSingleInstanceLock()`).
+- **System Tray & Global Media Keys**: Background tray menu (`trayMenu.ts`) plus `MediaPlayPause`, `MediaNextTrack`, `MediaPreviousTrack`, and `MediaStop` global shortcuts.
+- **100% Local Persistence**: Recursive library folder indexing, watch history JSON storage, resume prompts, and colored timeline bookmarks — zero cloud telemetry.
 
 ---
 
+## 🧠 Architecture & Live Data Flow
+
+Cine Media Player uses a strict three-tier **Electron + React 19** architecture with `contextIsolation: true` and `nodeIntegration: false`, plus an isomorphic fallback layer (`src/services/electronService.ts`) so the exact same UI runs natively in standard web browsers.
+
+<p align="center">
+  <img src="./docs/assets/architecture-live.svg" alt="Cine Media Player Live System Architecture" width="100%" />
+</p>
+
+### How It Works Under the Hood
+1. **User Opens File or Folder**: `EmptyState` calls `window.electronAPI.openFileDialog()` / `openFolderDialog()` in desktop mode (or HTML5 `FileList` / drag-and-drop in web mode).
+2. **Filesystem Indexing & URL Resolution**: `scanner.ts` recursively discovers supported video and subtitle files and converts native paths into `media://` URLs.
+3. **Byte-Range Streaming**: When `<video>` requests `media:///path/to/movie.mkv`, `mediaProtocol.ts` translates it to a `file://` URL and streams only requested byte ranges via `net.fetch()`.
+4. **State & Power Management**: Playback triggers `power:set-playing` (`powerSaveBlocker`) and periodically persists resume timestamps via `store:save-history`.
+
 ---
 
-## 🚀 Installation & Setup Guide
+## 🎚️ Web Audio DSP & 200% Gain Pipeline
 
-### 📋 Prerequisites & System Requirements
-| Requirement | Minimum | Recommended |
-| :--- | :--- | :--- |
-| **Node.js** | `v20.0.0` (LTS) | `v22.0.0+` |
-| **Package Manager** | `npm` v9+ or `yarn` / `pnpm` / `bun` | `npm` v10+ |
-| **Linux Build Tools** (for packaging `.deb`) | `dpkg`, `fakeroot`, `binutils` | Standard `build-essential` |
-| **RAM** | 2 GB | 8 GB+ (for 4K HDR playback & packaging) |
-| **OS** | Linux (Ubuntu/Debian/Mint/Fedora/Arch), Windows 10/11, macOS 11+ | 64-bit Linux / Windows / macOS |
+<p align="center">
+  <img src="./docs/assets/audio-dsp-live.svg" alt="Cine Media Player Live Web Audio DSP Pipeline" width="100%" />
+</p>
 
-#### Linux Build Dependencies (Ubuntu / Debian / Linux Mint):
-To build native Linux packages (`.deb`, `AppImage`), ensure the standard utilities are installed:
+- **Signal Entry**: `useVideoPlayer.ts` attaches an `AudioContext` + `MediaElementAudioSourceNode` to the active `<video>` element.
+- **10-Band Shaping**: `AudioEqualizerModal.tsx` exposes presets and custom sliders across 10 bands (`60Hz` to `16kHz`).
+- **Pre-Amp Amplification**: `GainNode.gain.value` scales seamlessly between `0.0` (muted) and `2.0` (`200%` audio boost) for quiet media tracks.
+
+---
+
+## 📂 Project Structure
+
+```text
+cine-media-player/
+├── .github/
+│   └── workflows/
+│       └── build-deb.yml              # Automated GitHub Actions .deb build & release
+├── build/
+│   ├── icon.png                       # Master 512x512 application icon
+│   └── icons/                         # Linux hicolor PNG set (16..512px)
+├── docs/
+│   └── assets/                        # Live animated SVG architecture & showcase diagrams
+├── public/
+│   ├── icon.png                       # Runtime BrowserWindow icon
+│   └── tray-icon.png                  # System tray icon (32x32)
+├── src/
+│   ├── main/                          # Electron Main Process (bundled to dist-electron/main.cjs)
+│   │   ├── dialogs/nativeDialogs.ts   # OS file/folder pickers & notifications
+│   │   ├── fileSystem/
+│   │   │   ├── mediaProtocol.ts       # Custom media:// 206 byte-range streaming handler
+│   │   │   └── scanner.ts             # Recursive directory & metadata scanner
+│   │   ├── ipc/                       # Modular IPC handlers (file, power, store, update, window)
+│   │   ├── menus/                     # Native appMenu.ts & trayMenu.ts
+│   │   ├── services/                  # powerService, storeService, updateService, logger
+│   │   ├── windows/mainWindow.ts      # Frameless BrowserWindow lifecycle & icon binding
+│   │   └── main.ts                    # App bootstrap, single-instance lock & global media keys
+│   ├── preload/                       # ContextBridge preload (bundled to dist-electron/preload.cjs)
+│   │   ├── preload.ts                 # Safe window.electronAPI exposure
+│   │   └── types.ts                   # Typed ElectronAPI contract
+│   ├── components/                    # React 19 UI (VideoPlayer, Timeline, Playlist, Modals)
+│   ├── hooks/                         # useVideoPlayer, useKeyboardShortcuts, useFullscreen
+│   ├── services/electronService.ts    # Isomorphic Electron + Web browser bridge
+│   ├── shared/                        # Shared IPC channel constants & TypeScript models
+│   └── utils/                         # SRT/VTT/ASS/MKV parsers, MKV inspector/remuxer, screenshot
+├── package.json                       # Scripts & electron-builder Linux .deb config
+└── vite.config.ts                     # Vite 6 + React + Tailwind CSS v4 configuration
+```
+
+---
+
+## 🚀 Building & Installing `.deb` Packages
+
+<p align="center">
+  <img src="./docs/assets/ci-deb-pipeline-live.svg" alt="Automated CI/CD & Linux Debian Build Pipeline" width="100%" />
+</p>
+
+### Prerequisites (Ubuntu / Debian)
 ```bash
 sudo apt update
-sudo apt install -y build-essential libnotify4 libxtst6 libnss3 libasound2 libgbm1
+sudo apt install -y binutils dpkg fakeroot libgtk-3-0 libnotify4 libnss3 libxss1 libxtst6 xdg-utils libatspi2.0-0 libuuid1 libsecret-1-0 libgbm1
 ```
 
----
-
-### 💻 Step-by-Step Installation
-
-#### 1. Clone the Repository
+### 1. Local Development
 ```bash
-git clone https://github.com/your-username/cine-media-player.git
-cd cine-media-player
-```
-
-#### 2. Install Project Dependencies
-```bash
+# Install dependencies
 npm install
-```
 
-#### 3. Run in Web Development Mode (Vite Preview)
-To test and develop the player interface in your web browser:
-```bash
+# Run React UI in web mode (http://localhost:3000)
 npm run dev
-```
-> The development server will launch at **`http://localhost:3000`**.
 
-#### 4. Run Desktop Application (Electron Live Mode)
-To launch the native desktop player window locally:
-```bash
-# Step A: Build frontend & main/preload Electron bundles
+# Or run the full Electron desktop app locally
 npm run build:electron
-
-# Step B: Start the Electron desktop app
 npm run electron
 ```
 
----
-
-## 🏗️ How to Build & Create `.deb` / Executable Packages
-
-Cine Media Player is powered by **`esbuild`** for sub-second TypeScript compilation and **`electron-builder`** for production desktop binary packaging.
-
-### 🐧 Creating a Debian / Ubuntu `.deb` Package
-
-To generate a ready-to-distribute `.deb` installer for Debian, Ubuntu, Linux Mint, Pop!_OS, and Kali:
-
-#### Option 1: Fast One-Step Build & Package
-Run the dedicated `.deb` distribution script:
+### 2. Build the Linux `.deb` Installer
 ```bash
-npm run dist:deb
+# Typecheck first (optional)
+npm run lint
+
+# Build frontend, Electron main/preload, rebuild native deps, and package .deb
+npm run build:linux
 ```
 
-#### Option 2: Step-by-Step Manual Execution
-If you prefer building each stage individually:
-```bash
-# 1. Compile the React + Vite frontend and Electron processes
-npm run build:electron
-
-# 2. Package specifically for Debian .deb
-npx electron-builder --linux deb
-```
-
-#### 🎯 Output Location:
-The generated `.deb` package will be placed in the `release/` directory:
-```
+This generates:
+```text
 release/
-├── cine-media-player_0.0.0_amd64.deb    <-- Debian package installer
-├── linux-unpacked/                      <-- Unpacked binary directory
-└── builder-effective-config.yaml
+├── cine-media-player_0.0.0_amd64.deb    # Debian / Ubuntu installer package
+└── linux-unpacked/                      # Unpacked Electron binary & app.asar
 ```
 
-#### 📥 How to Install the Generated `.deb` on Ubuntu / Debian:
-
-Once built, you can install Cine Media Player system-wide using `apt` or `dpkg`:
-
+### 3. Install, Launch, Inspect & Uninstall on Ubuntu / Debian
 ```bash
-# Method A: Using apt (recommended, automatically resolves dependencies)
-sudo apt install ./release/cine-media-player_*_amd64.deb
+# Install the generated .deb package
+sudo apt install ./release/cine-media-player_0.0.0_amd64.deb
 
-# Method B: Using dpkg
-sudo dpkg -i ./release/cine-media-player_*_amd64.deb
-sudo apt install -f   # Fix any missing dependencies if needed
-```
+# Launch from terminal (or search "Cine Media Player" in your app launcher)
+cine-media-player
 
-#### 🚀 Launching the Installed App:
-- From application menu: Search for **"Cine Media Player"** in your desktop environment (GNOME, KDE, XFCE).
-- From terminal:
-  ```bash
-  cine-media-player
-  ```
+# Launch directly with a video file
+cine-media-player /path/to/video.mkv
 
-#### 🗑️ Uninstalling the `.deb`:
-```bash
+# Verify installed Debian package metadata
+dpkg -l | grep cine-media-player
+
+# Uninstall cleanly
 sudo apt remove cine-media-player
 ```
 
----
+### 4. Automated GitHub Actions `.deb` Workflow
+The repository includes [`.github/workflows/build-deb.yml`](./.github/workflows/build-deb.yml), which automatically:
+1. Triggers on pushes/PRs to `main` or `master`, `v*` version tags, and manual `workflow_dispatch`.
+2. Installs `binutils`, `dpkg`, and `fakeroot` on `ubuntu-latest` with Node.js 22.
+3. Runs `npm run lint` and `npm run build:linux`.
+4. Verifies internal `.deb` metadata, desktop entry, and hicolor icons via `dpkg-deb -I` and `dpkg-deb -c`.
+5. Uploads `cine-media-player-linux-amd64-deb` as a GitHub Actions artifact (and attaches the `.deb` directly to GitHub Releases on `v*` tags).
 
-### 📦 Building for Other Formats and Operating Systems
-
-| Target | Command | Output File |
+### Other Build Scripts
+| Command | Output | Description |
 | :--- | :--- | :--- |
-| **Linux `.deb` Package** | `npm run dist:deb` | `release/*.deb` |
-| **Linux `AppImage` (Portable)** | `npm run dist:appimage` | `release/*.AppImage` |
-| **All Linux Formats** (`.deb` + `AppImage` + `.tar.gz`) | `npm run dist:linux` | `release/*` |
-| **Windows Installer** (`.exe` NSIS) | `npm run dist:win` | `release/*.exe` |
-| **macOS Package** (`.dmg` Universal) | `npm run dist:mac` | `release/*.dmg` |
-| **All Default Platforms** | `npm run dist` | `release/*` |
-
-#### Specific Architecture Target (e.g. ARM64 / Raspberry Pi / Apple Silicon):
-```bash
-# Build .deb for ARM64:
-npx electron-builder --linux deb --arm64
-
-# Build .deb for x86_64 / amd64:
-npx electron-builder --linux deb --x64
-```
-
----
-
-## 🧠 Architecture & DSP Signal Chain
-
-### High-Level System Architecture
-
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│                        RENDERER PROCESS (Vite / React)                 │
-│                                                                        │
-│   ┌──────────────┐    ┌──────────────┐    ┌────────────────────────┐   │
-│   │ VideoPlayer  │    │ SubtitleSync │    │ AudioEqualizer (10-Band│   │
-│   │ (HTML5/Media)│    │ (SRT/VTT/ASS)│    │  BiquadFilter Pipeline)│   │
-│   └──────┬───────┘    └──────┬───────┘    └───────────┬────────────┘   │
-│          │                   │                        │                │
-│          └───────────────────┴────────────────────────┘                │
-│                                  │ (window.electronAPI)                │
-└──────────────────────────────────┼─────────────────────────────────────┘
-                                   │  ContextBridge IPC (ContextIsolated)
-┌──────────────────────────────────┼─────────────────────────────────────┐
-│                                  │                                     │
-│                     PRELOAD BRIDGE (preload.cjs)                       │
-│     Safely exposed typed methods & event subscriber unlisteners        │
-│                                  │                                     │
-└──────────────────────────────────┼─────────────────────────────────────┘
-                                   │  IPC Channels (invoke / send)
-┌──────────────────────────────────┼─────────────────────────────────────┐
-│                     ELECTRON MAIN PROCESS (main.cjs)                   │
-│                                                                        │
-│   ┌────────────────────┐  ┌───────────────────┐  ┌─────────────────┐   │
-│   │ media:// Protocol  │  │ Window Manager    │  │ PowerSaveBlocker│   │
-│   │ (206 Byte Ranges)  │  │ (Frameless/Pin)   │  │ (Display Sleep) │   │
-│   └─────────┬──────────┘  └─────────┬─────────┘  └────────┬────────┘   │
-│             │                       │                     │            │
-│   ┌─────────┴──────────┐  ┌─────────┴─────────┐  ┌────────┴────────┐   │
-│   │ OS File Dialogs    │  │ Watch History JSON│  │ Tray & App Menu │   │
-│   │ (Files / Folders)  │  │ Persistence Store │  │ (Native Events) │   │
-│   └────────────────────┘  └───────────────────┘  └─────────────────┘   │
-└────────────────────────────────────────────────────────────────────────┘
-```
-
-### Web Audio API Signal Chain
-
-```
-[ <video> HTML5 Media Source ]
-              │
-              ▼
-    [ MediaElementSourceNode ]
-              │
-              ▼
-    [ BiquadFilter 32 Hz ]  (Low Shelf)
-              │
-              ▼
-    [ BiquadFilter 64 Hz ]  (Peaking)
-              │
-              ▼
-    [ BiquadFilter 125 Hz ] (Peaking)
-              │
-              ▼
-    [ BiquadFilter 250 Hz - 8 kHz ] (Peaking x 6)
-              │
-              ▼
-    [ BiquadFilter 16 kHz ] (High Shelf)
-              │
-              ▼
-    [ PreAmp GainNode ]     (0% – 200% Gain Multiplier)
-              │
-              ▼
- [ AudioDestinationNode (Speakers / Headphones) ]
-```
+| `npm run build` | `dist/` | Builds React + Vite frontend |
+| `npm run build:electron` | `dist/` + `dist-electron/` | Compiles frontend, `main.cjs`, and `preload.cjs` |
+| `npm run build:linux` | `release/*.deb` | Full production Linux `.deb` package build |
+| `npm run dist:appimage` | `release/*.AppImage` | Portable Linux AppImage build |
+| `npm run dist:linux` | `release/*` | Builds `.deb`, `AppImage`, and `.tar.gz` |
+| `npm run dist:win` | `release/*.exe` | Windows NSIS installer |
+| `npm run dist:mac` | `release/*.dmg` | macOS DMG package |
+| `npm run lint` | — | Runs `tsc --noEmit` typechecking |
 
 ---
 
 ## 🔌 Electron IPC API Reference
 
-The renderer process securely communicates with the Electron main process via `window.electronAPI`:
+The preload script (`src/preload/preload.ts`) exposes a strictly typed `window.electronAPI` interface (`src/preload/types.ts`):
 
-| Method | Parameters | Return Type | Description |
-| :--- | :--- | :--- | :--- |
-| `openFileDialog(options?)` | `OpenDialogOptions` | `Promise<MediaFileInfo[]>` | Opens native OS file picker for media files. |
-| `openFolderDialog()` | `none` | `Promise<FolderOpenResult>` | Opens native OS directory picker and recursively scans media. |
-| `getFileInfo(filePath)` | `filePath: string` | `Promise<MediaFileInfo>` | Returns file size, MIME type, parsed name, and `media://` URL. |
-| `minimizeWindow()` | `none` | `Promise<void>` | Minimizes the desktop window. |
-| `maximizeWindow()` | `none` | `Promise<void>` | Toggles window maximize / unmaximize state. |
-| `closeWindow()` | `none` | `Promise<void>` | Closes and terminates the player window. |
-| `setAlwaysOnTop(flag)` | `flag: boolean` | `Promise<void>` | Pins/unpins window floating over other applications. |
-| `getAlwaysOnTop()` | `none` | `Promise<boolean>` | Returns the current always-on-top state. |
-| `setPowerSaveBlocker(active)` | `active: boolean` | `Promise<boolean>` | Inhibits OS display sleep during playback. |
-| `saveWatchHistory(item)` | `WatchHistoryItem` | `Promise<void>` | Persists resume position, duration, and completion status. |
-| `getWatchHistory()` | `none` | `Promise<WatchHistoryItem[]>` | Retrieves stored historical playback points. |
-| `addLibraryFolder(path, name?)` | `string, string?` | `Promise<LibraryFolder>` | Registers a directory to persistent library. |
-| `removeLibraryFolder(id)` | `id: string` | `Promise<void>` | Removes a registered directory from library. |
-| `checkForUpdates()` | `none` | `Promise<UpdateStatus>` | Checks update server for new releases. |
-| `onFileOpened(callback)` | `(filePath) => void` | `() => void` | Listens for OS double-click or CLI file open events. |
-| `onMenuAction(callback)` | `(action) => void` | `() => void` | Subscribes to native application menu clicks. |
+| Method | Return Type | Description |
+| :--- | :--- | :--- |
+| `getAppInfo()` | `Promise<AppInfo>` | Returns app name, version, Electron/Node/Chromium versions |
+| `openFileDialog(options?)` | `Promise<OpenFileDialogResult>` | Native OS video/subtitle file picker |
+| `openFolderDialog(options?)` | `Promise<OpenFolderDialogResult>` | Native OS directory picker + recursive media scan |
+| `scanDirectory(folderPath)` | `Promise<DirectoryScanResult>` | Recursively indexes media files inside a directory |
+| `getFileInfo(filePath)` | `Promise<MediaFileInfo \| null>` | Resolves file size, extension, and `media://` stream URL |
+| `getMediaUrl(filePath)` | `Promise<string>` | Converts local file path to `media://` URI |
+| `readSubtitleFile(filePath)` | `Promise<string>` | Reads `.srt`/`.vtt`/`.ass` file contents from disk |
+| `minimizeWindow()` / `maximizeWindow()` / `closeWindow()` | `Promise<void>` | Controls frameless `BrowserWindow` state |
+| `setAlwaysOnTop(flag)` / `getAlwaysOnTop()` | `Promise<boolean>` | Pins/unpins floating player window |
+| `setPlayingState(isPlaying)` | `Promise<void>` | Enables/disables OS `powerSaveBlocker` |
+| `getWatchHistory()` / `saveWatchHistory(item)` | `Promise<WatchHistoryItem[] \| WatchHistoryItem>` | Local JSON playback history & resume timestamps |
+| `getLibraryFolders()` / `addLibraryFolder()` / `removeLibraryFolder()` | `Promise<LibraryFolder[] \| LibraryFolder \| void>` | Persistent local media library directories |
+| `onFileOpened(cb)` / `onMenuAction(cb)` | `() => void` | Main-to-renderer event listeners with unsubscribe cleanup |
 
 ---
 
 ## ⌨️ Keyboard Shortcuts & Hotkeys
 
-| Key | Context | Action Description |
-| :---: | :---: | :--- |
-| <kbd>Space</kbd> / <kbd>K</kbd> | Global | Toggle Play / Pause |
-| <kbd>F</kbd> | Global | Toggle Fullscreen Mode |
-| <kbd>M</kbd> | Global | Toggle Audio Mute |
-| <kbd>←</kbd> / <kbd>→</kbd> | Global | Jump Backward / Forward 5 seconds |
-| <kbd>J</kbd> / <kbd>L</kbd> | Global | Jump Backward / Forward 10 seconds |
-| <kbd>↑</kbd> / <kbd>↓</kbd> | Global | Volume Up / Down (+5% / -5%) |
-| <kbd>[</kbd> / <kbd>]</kbd> | Subtitle | Subtitle Delay Sync Adjust (-50ms / +50ms) |
-| <kbd>&lt;</kbd> / <kbd>&gt;</kbd> | Speed | Decrease / Increase Playback Speed (0.25x – 3x) |
-| <kbd>0</kbd> – <kbd>9</kbd> | Timeline | Seek to percentage of video (0% to 90%) |
-| <kbd>,</kbd> / <kbd>.</kbd> | Precision | Step Previous Frame / Next Frame |
-| <kbd>C</kbd> | Subtitle | Toggle Subtitles On / Off |
-| <kbd>A</kbd> | Display | Cycle Aspect Ratio (Original, 16:9, 4:3, 21:9, Stretch) |
-| <kbd>B</kbd> | Bookmark | Add Bookmark Pin at current playback timestamp |
-| <kbd>E</kbd> | Audio | Open 10-Band Equalizer & Gain Modal |
-| <kbd>P</kbd> | Playlist | Toggle Playlist & Media Library Drawer |
-| <kbd>T</kbd> | Window | Toggle Always-on-Top Mode (Desktop only) |
-| <kbd>Esc</kbd> | UI | Exit Fullscreen / Dismiss Active Dialogs |
+| Shortcut | Action |
+| :---: | :--- |
+| <kbd>Space</kbd> / <kbd>K</kbd> | Play / Pause |
+| <kbd>←</kbd> / <kbd>→</kbd> | Seek Backward / Forward (default `10s`, <kbd>Shift</kbd>: `30s`, <kbd>Ctrl/Cmd</kbd>: `60s`) |
+| <kbd>J</kbd> / <kbd>L</kbd> | Seek Backward / Forward `10s` |
+| <kbd>↑</kbd> / <kbd>↓</kbd> | Volume Up / Down (`+5%` / `-5%`, up to `200%` when boost is active) |
+| <kbd>M</kbd> | Toggle Mute (<kbd>Shift</kbd> + <kbd>M</kbd>: Toggle Bookmarks panel) |
+| <kbd>F</kbd> | Toggle Fullscreen |
+| <kbd>P</kbd> | Toggle Picture-in-Picture (<kbd>Shift</kbd> + <kbd>P</kbd>: Previous Video) |
+| <kbd>N</kbd> | Next Video in Playlist |
+| <kbd>C</kbd> | Toggle Subtitles On / Off |
+| <kbd>S</kbd> | Cycle Playback Speed (<kbd>Shift</kbd> + <kbd>S</kbd>: Capture Video Snapshot) |
+| <kbd>A</kbd> | Cycle Aspect Ratio (`contain`, `16:9`, `4:3`, `21:9`, `fill`) |
+| <kbd>B</kbd> | Add Timestamp Bookmark (<kbd>Shift</kbd> + <kbd>B</kbd>: Toggle 200% Audio Boost) |
+| <kbd>O</kbd> | Open Local File Picker |
+| <kbd>?</kbd> | Open Keyboard Shortcuts Reference |
+| <kbd>Esc</kbd> | Dismiss Modals / Context Menus / Exit Fullscreen |
 
 ---
 
-## 🛠️ Troubleshooting & FAQ
+## 🛠️ Troubleshooting
 
 <details>
-<summary><strong>1. Why is video audio silent on certain MKV files?</strong></summary>
+<summary><strong>1. Why is audio silent on certain MKV files?</strong></summary>
 
-Certain MKV video containers embed proprietary surround codecs such as **DTS, Dolby TrueHD, or AC-3**. Chromium's native decoder does not bundle proprietary decoders by default. Videos encoded with **AAC, AC3/EAC3 (supported in modern builds), MP3, Opus, FLAC, or Vorbis** play seamlessly.
+Some MKV files use proprietary surround codecs (such as DTS or Dolby TrueHD) that Chromium's stock media pipeline does not decode natively. Use the built-in **MKV Diagnostics Modal** inside the player to inspect audio tracks or remux supported streams (`AAC`, `OPUS`, `FLAC`, `MP3`, `Vorbis`).
 </details>
 
 <details>
-<summary><strong>2. Why are subtitles not showing up?</strong></summary>
+<summary><strong>2. Sandbox error when launching on Ubuntu 24.04+</strong></summary>
 
-Make sure your subtitle file is in `.srt`, `.vtt`, or `.ass` format and UTF-8 encoded. If subtitles are desynchronized from the audio dialogue, press <kbd>[</kbd> or <kbd>]</kbd> to adjust the offset in 50ms increments.
+The `.deb` package automatically installs an AppArmor profile (`/etc/apparmor.d/cine-media-player`) via `postinst` on Ubuntu 24+ and configures `chrome-sandbox` permissions if user namespaces are unavailable. If running unpackaged binaries directly from `release/linux-unpacked/`, pass `--no-sandbox` if your kernel restricts unprivileged user namespaces.
 </details>
-
-<details>
-<summary><strong>3. How does the Always-On-Top window mode work?</strong></summary>
-
-Pressing <kbd>T</kbd> or toggling "Always On Top" in Settings > Desktop instructs Electron's native `BrowserWindow.setAlwaysOnTop(true, 'floating')` API to maintain Z-order priority over all other active desktop windows.
-</details>
-
-<details>
-<summary><strong>4. Can I use this in standard web browsers without Electron?</strong></summary>
-
-**Yes!** Cine Player has a built-in isomorphic abstraction layer. In web mode, drag-and-drop file ingestion, Web Audio EQ, local storage history, and HTML5 video streaming work out-of-the-box in Chrome, Firefox, Safari, and Edge.
-</details>
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Please follow these steps:
-
-1. **Fork the Repository**
-2. **Create a Feature Branch**: `git checkout -b feature/amazing-feature`
-3. **Commit your Changes**: `git commit -m 'feat: Add amazing feature'`
-4. **Push to the Branch**: `git push origin feature/amazing-feature`
-5. **Open a Pull Request**
 
 ---
 
@@ -392,10 +280,6 @@ Contributions are welcome! Please follow these steps:
 
 Distributed under the **MIT License**. See [`LICENSE`](./LICENSE) for full details.
 
-```
+```text
 Copyright (c) 2026 Cine Media Player Contributors
 ```
-
-<div align="center">
-  <sub>Engineered with precision for movie enthusiasts, audio engineers, and developers.</sub>
-</div>

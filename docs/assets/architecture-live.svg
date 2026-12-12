@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="100%" role="img" aria-label="Cine Media Player Live System Architecture and Data Flow">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05070c"/>
+      <stop offset="100%" stop-color="#0b101b"/>
+    </linearGradient>
+    <linearGradient id="pipeCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00F0FF"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="pipeGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00F0FF"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1100" height="560" rx="18" fill="url(#archBg)"/>
+
+  <!-- Header -->
+  <text x="44" y="44" fill="#FFFFFF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Live Architecture &amp; Zero-Copy media:// Streaming Flow</text>
+  <text x="44" y="66" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="12">Context-Isolated IPC Bridge • HTTP 206 Byte-Range Streaming • Native OS Integration</text>
+  <rect x="890" y="28" width="166" height="28" rx="7" fill="#00F0FF" fill-opacity="0.12" stroke="#00F0FF" stroke-opacity="0.35"/>
+  <circle cx="908" cy="42" r="4" fill="#00F0FF">
+    <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="920" y="46" fill="#00F0FF" font-family="ui-monospace, monospace" font-size="11" font-weight="700">ISOMORPHIC ENGINE</text>
+
+  <!-- Layer 1: Renderer Process -->
+  <rect x="44" y="96" width="1012" height="130" rx="14" fill="#0e1422" stroke="#00F0FF" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="64" y="120" fill="#00F0FF" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">1. RENDERER PROCESS (React 19 + Vite + TypeScript)</text>
+
+  <rect x="64" y="136" width="220" height="72" rx="10" fill="#131b2e" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="174" y="164" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">VideoPlayer Engine</text>
+  <text x="174" y="183" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="10">HTML5 Media • fastSeek()</text>
+  <text x="174" y="198" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="9.5">Frame Step • Aspect Ratio</text>
+
+  <rect x="304" y="136" width="220" height="72" rx="10" fill="#131b2e" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="414" y="164" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Audio DSP Pipeline</text>
+  <text x="414" y="183" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="10">Web Audio API GainNode</text>
+  <text x="414" y="198" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="9.5">10-Band EQ • 200% Boost</text>
+
+  <rect x="544" y="136" width="220" height="72" rx="10" fill="#131b2e" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="654" y="164" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Subtitle &amp; MKV Parser</text>
+  <text x="654" y="183" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="10">SRT / VTT / ASS / SSA</text>
+  <text x="654" y="198" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="9.5">MKV Inspector • Remuxer</text>
+
+  <rect x="784" y="136" width="252" height="72" rx="10" fill="#131b2e" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="910" y="164" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">electronService.ts</text>
+  <text x="910" y="183" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="10">Web / Electron Fallback</text>
+  <text x="910" y="198" text-anchor="middle" fill="#10B981" font-family="ui-monospace, monospace" font-size="9.5">LocalStorage + IPC Bridge</text>
+
+  <!-- Animated Vertical Connectors: Renderer <-> Preload -->
+  <line x1="250" y1="226" x2="250" y2="274" stroke="#00F0FF" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 5"/>
+  <line x1="550" y1="226" x2="550" y2="274" stroke="#3B82F6" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 5"/>
+  <line x1="850" y1="226" x2="850" y2="274" stroke="#10B981" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="5 5"/>
+
+  <!-- Moving Data Dots Down/Up -->
+  <circle cx="250" cy="228" r="4" fill="#00F0FF" filter="url(#softGlow)">
+    <animate attributeName="cy" values="272;228;272" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="550" cy="228" r="4" fill="#3B82F6" filter="url(#softGlow)">
+    <animate attributeName="cy" values="228;272;228" dur="2.1s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="850" cy="228" r="4" fill="#10B981" filter="url(#softGlow)">
+    <animate attributeName="cy" values="272;228;272" dur="1.6s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Layer 2: Preload ContextBridge -->
+  <rect x="120" y="274" width="860" height="58" rx="12" fill="#111827" stroke="#3B82F6" stroke-opacity="0.55" stroke-width="1.5"/>
+  <text x="550" y="298" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="12" font-weight="700">2. PRELOAD CONTEXT BRIDGE (dist-electron/preload.cjs — contextIsolation: true)</text>
+  <text x="550" y="318" text-anchor="middle" fill="#D1D5DB" font-family="ui-monospace, monospace" font-size="10.5">window.electronAPI • Typed IPC invoke/on channels • Zero Node.js exposure in Renderer</text>
+
+  <!-- Animated Vertical Connectors: Preload <-> Main -->
+  <line x1="250" y1="332" x2="250" y2="380" stroke="#00F0FF" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="5 5"/>
+  <line x1="550" y1="332" x2="550" y2="380" stroke="#3B82F6" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 5"/>
+  <line x1="850" y1="332" x2="850" y2="380" stroke="#10B981" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="5 5"/>
+
+  <circle cx="250" cy="334" r="4" fill="#00F0FF" filter="url(#softGlow)">
+    <animate attributeName="cy" values="378;334;378" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="550" cy="334" r="4" fill="#3B82F6" filter="url(#softGlow)">
+    <animate attributeName="cy" values="334;378;334" dur="2.1s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="850" cy="334" r="4" fill="#10B981" filter="url(#softGlow)">
+    <animate attributeName="cy" values="378;334;378" dur="1.6s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Layer 3: Main Process -->
+  <rect x="44" y="380" width="1012" height="148" rx="14" fill="#0d131f" stroke="#10B981" stroke-opacity="0.4" stroke-width="1.5"/>
+  <text x="64" y="404" fill="#10B981" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">3. ELECTRON MAIN PROCESS (dist-electron/main.cjs — Node.js + OS Kernel APIs)</text>
+
+  <!-- Main Process Modules -->
+  <rect x="64" y="420" width="232" height="90" rx="10" fill="#121a2a" stroke="#00F0FF" stroke-opacity="0.35"/>
+  <text x="180" y="445" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">media:// Protocol Handler</text>
+  <text x="180" y="464" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="9.5">net.fetch() + Range Headers</text>
+  <text x="180" y="481" text-anchor="middle" fill="#00F0FF" font-family="ui-monospace, monospace" font-size="9.5">HTTP 206 Partial Content</text>
+  <text x="180" y="497" text-anchor="middle" fill="#6B7280" font-family="ui-monospace, monospace" font-size="9">Zero-RAM Multi-GB Scrubbing</text>
+
+  <rect x="312" y="420" width="228" height="90" rx="10" fill="#121a2a" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="426" y="445" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">File &amp; Folder Scanner</text>
+  <text x="426" y="464" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="9.5">Native OS Dialogs</text>
+  <text x="426" y="481" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="9.5">Recursive Library Indexing</text>
+  <text x="426" y="497" text-anchor="middle" fill="#6B7280" font-family="ui-monospace, monospace" font-size="9">MP4 • MKV • WebM • AVI • TS</text>
+
+  <rect x="556" y="420" width="232" height="90" rx="10" fill="#121a2a" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="672" y="445" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">Window &amp; Power Service</text>
+  <text x="672" y="464" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="9.5">powerSaveBlocker API</text>
+  <text x="672" y="481" text-anchor="middle" fill="#10B981" font-family="ui-monospace, monospace" font-size="9.5">Always-on-Top • Tray Menu</text>
+  <text x="672" y="497" text-anchor="middle" fill="#6B7280" font-family="ui-monospace, monospace" font-size="9">Single-Instance + Media Keys</text>
+
+  <rect x="804" y="420" width="232" height="90" rx="10" fill="#121a2a" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="920" y="445" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">Local Store Service</text>
+  <text x="920" y="464" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="9.5">Watch History JSON</text>
+  <text x="920" y="481" text-anchor="middle" fill="#F59E0B" font-family="ui-monospace, monospace" font-size="9.5">Auto-Resume Timestamps</text>
+  <text x="920" y="497" text-anchor="middle" fill="#6B7280" font-family="ui-monospace, monospace" font-size="9">100% Local • Zero Cloud</text>
+
+  <!-- Animated horizontal bus pulse inside Main Process -->
+  <path d="M 180 420 L 920 420" stroke="url(#pipeCyan)" stroke-width="2" stroke-opacity="0.35"/>
+  <circle cx="180" cy="420" r="3.5" fill="#00F0FF" filter="url(#softGlow)">
+    <animate attributeName="cx" values="180;920;180" dur="5s" repeatCount="indefinite"/>
+  </circle>
+</svg>
